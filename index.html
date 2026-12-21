@@ -1,4 +1,24 @@
 <!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ketemu Tekno</title>
 <style>body{font-family:system-ui,sans-serif;max-width:720px;margin:40px auto;padding:0 20px;line-height:1.6}a{color:#e05a00}</style></head><body>
 <h1>Ketemu Tekno</h1><p>Temukan yang Berguna. Konten edukasi teknisi dan rekomendasi gadget &amp; alat.</p>
-<ul><li><a href="https://www.instagram.com/ketemu_tekno">Instagram @ketemu_tekno</a></li><li><a href="/terms.html">Terms of Service</a></li><li><a href="/privacy.html">Privacy Policy</a></li></ul></body></html>
+<ul><li><a href="https://www.instagram.com/ketemu_tekno">Instagram @ketemu_tekno</a></li><li><a href="/terms.html">Terms of Service</a></li><li><a href="/privacy.html">Privacy Policy</a></li></ul>
+<div id="kode" style="display:none;border:3px solid #e05a00;border-radius:12px;padding:16px;margin:20px 0">
+<h2 style="margin-top:0">Kode login TikTok</h2>
+<p>Copy kode ini, terus tempel di GitHub Actions &rarr; <b>TikTok - simpan login (sekali)</b> &rarr; Run workflow. Kodenya cuma berlaku sebentar, langsung pakai.</p>
+<textarea id="isi" readonly style="width:100%;height:80px;font-size:14px"></textarea>
+<p><button onclick="navigator.clipboard.writeText(document.getElementById('isi').value);this.textContent='Tersalin ✓'">Copy kode</button></p>
+</div>
+<div style="border:1px solid #ccc;border-radius:12px;padding:16px;margin:20px 0">
+<h2 style="margin-top:0">Hubungkan TikTok (khusus pemilik akun)</h2>
+<p>Tempel <b>Client key</b> Sandbox (bukan Client secret), lalu klik tombol.</p>
+<input id="ck" placeholder="Client key" style="width:100%;padding:8px;font-size:14px">
+<p><button onclick="masuk()">Login TikTok</button></p>
+</div>
+<script>
+var q=new URLSearchParams(location.search);
+if(q.get('code')){document.getElementById('kode').style.display='block';document.getElementById('isi').value=q.get('code');}
+if(q.get('error')){alert('TikTok: '+q.get('error')+' '+(q.get('error_description')||''));}
+function masuk(){var ck=document.getElementById('ck').value.trim();if(!ck)return;
+location.href='https://www.tiktok.com/v2/auth/authorize/?client_key='+encodeURIComponent(ck)+'&response_type=code&scope=user.info.basic,video.upload&redirect_uri='+encodeURIComponent('https://xdsannn.github.io/')+'&state=kt'+Date.now();}
+</script>
+</body></html>
