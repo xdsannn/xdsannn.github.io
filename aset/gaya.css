@@ -1,0 +1,32 @@
+@font-face{font-family:Poppins;font-weight:400;font-display:swap;src:url(poppins-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Poppins;font-weight:600;font-display:swap;src:url(poppins-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Poppins;font-weight:800;font-display:swap;src:url(poppins-latin-800-normal.woff2) format("woff2")}
+:root{color-scheme:dark;--oranye:#ff7a1a;--kartu:#17181b;--garis:#34363b;--redup:#b4b7bd}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#000;color:#fff;font:400 16px/1.5 Poppins,system-ui,sans-serif}
+header,main,footer{max-width:960px;margin:auto;padding:0 16px}
+header{text-align:center;padding-top:20px}
+.logo{width:176px;height:auto}
+h1{font-size:26px;line-height:1.2;font-weight:800;margin:12px 0 4px}
+h2{font-size:18px;margin:0 0 8px}
+header p{margin:0 0 20px;color:var(--redup)}
+input,textarea{width:100%;font:inherit;color:#fff;background:var(--kartu);border:1px solid var(--garis);border-radius:12px;padding:12px 16px}
+textarea{height:88px;font-size:14px}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#info{color:var(--redup);margin:16px 0;text-align:center}
+#daftar{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:12px}
+#daftar li{display:flex;flex-direction:column;background:var(--kartu);border-radius:14px;overflow:hidden}
+.foto{aspect-ratio:1;background:#fff;display:grid;place-items:center;color:#55585e;font-weight:600}
+.foto img{width:100%;height:100%;object-fit:contain;display:block}
+.isi{display:flex;flex-direction:column;flex:1;padding:12px}
+.nomor{color:var(--oranye);font-weight:600;font-size:14px}
+.nama{font-size:15px;line-height:1.35;font-weight:600;margin:2px 0 12px;overflow-wrap:anywhere}
+.beli,button{display:block;margin-top:auto;padding:11px 8px;border:0;border-radius:10px;background:var(--oranye);color:#000;font:600 15px/1.4 Poppins,system-ui,sans-serif;text-align:center;text-decoration:none;cursor:pointer}
+.beli:hover,button:hover{background:#ff9447}
+.kotak{border:2px solid var(--oranye);border-radius:14px;padding:16px;margin:0 0 20px}
+.kotak button{margin-top:12px;padding:11px 20px}
+.catatan{color:var(--redup);font-size:14px;margin:24px auto;max-width:620px;text-align:center}
+footer{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 20px;padding-bottom:32px}
+footer a{color:#fff;font-size:14px;padding:8px 0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}

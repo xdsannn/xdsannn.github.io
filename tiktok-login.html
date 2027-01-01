@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Hubungkan TikTok - Ketemu Tekno</title>
+<link rel="stylesheet" href="/aset/gaya.css">
+</head>
+<body>
+<main style="padding-top:32px">
+  <form class="kotak" id="form">
+    <h2>Hubungkan TikTok (khusus pemilik akun)</h2>
+    <p>Tempel <b>Client key</b> Sandbox (bukan Client secret), lalu klik tombol.</p>
+    <input id="ck" aria-label="Client key" placeholder="Client key" required>
+    <button>Login TikTok</button>
+  </form>
+</main>
+<script>
+document.getElementById('form').onsubmit = function (e) {
+  e.preventDefault();
+  var ck = document.getElementById('ck').value.trim();
+  if (!ck) return;
+  location.href = 'https://www.tiktok.com/v2/auth/authorize/?client_key=' + encodeURIComponent(ck) + '&response_type=code&scope=user.info.basic,video.upload&redirect_uri=' + encodeURIComponent('https://xdsannn.github.io/') + '&state=kt' + Date.now();
+};
+</script>
+</body>
+</html>
