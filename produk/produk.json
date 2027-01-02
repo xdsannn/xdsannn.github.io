@@ -1,4 +1,35 @@
 {
-  "dicek": "",
-  "produk": []
+  "dicek": "2027-01",
+  "produk": [
+    {
+      "id": "KT007",
+      "nama": "Obeng 2 Pcs Tip Magnetik Chrome Vanadium DL260002B",
+      "link": "https://s.shopee.co.id/1qeeyI0CgA",
+      "foto": "/produk/foto/KT007-739b885e.webp"
+    },
+    {
+      "id": "KT006",
+      "nama": "Tang Potong Kombinasi Lancip 6in1",
+      "link": "https://s.shopee.co.id/3g6J9Pm9Yc",
+      "foto": "/produk/foto/KT006-ad5e860d.webp"
+    },
+    {
+      "id": "KT003",
+      "nama": "ISKU Kunci Sok Set 53 Pcs 1/4 Inch Full Tool Kit",
+      "link": "https://s.shopee.co.id/1W1ciKEIMO",
+      "foto": "/produk/foto/KT003-4e93f8b3.webp"
+    },
+    {
+      "id": "KT002",
+      "nama": "Multimeter Digital XL830L Tester Portable LCD",
+      "link": "https://s.shopee.co.id/2gDTXrcXvt",
+      "foto": "/produk/foto/KT002-20585b72.webp"
+    },
+    {
+      "id": "KT001",
+      "nama": "MeTiKo USB 8 in 1 Type C Hub",
+      "link": "https://s.shopee.co.id/5AuoUbwi19",
+      "foto": "/produk/foto/KT001-09593e94.webp"
+    }
+  ]
 }
