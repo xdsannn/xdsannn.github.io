@@ -32,6 +32,7 @@ function kartu(p, i) {
     img.alt = "";
     img.width = img.height = 480;
     if (i > 3) img.loading = "lazy";
+    img.referrerPolicy = "no-referrer";
     img.onerror = tanpaFoto;
     img.src = p.foto;
     foto.append(img);
@@ -49,19 +50,37 @@ function kartu(p, i) {
 
 const polos = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 
+// Daftar terbaru langsung dari n8n, karena jadwal GitHub bisa telat berjam-jam.
+// Foto yang sudah tersimpan di website dipakai dulu, sisanya langsung dari Shopee.
+async function terbaru(simpanan) {
+  const r = await fetch("https://n8n.adenurihsan.com/webhook/kt-produk", { signal: AbortSignal.timeout(8000) });
+  if (!r.ok) throw new Error(r.status);
+  const { produk } = await r.json();
+  return produk
+    .filter((p) => /^KT\d{3,}$/.test(p.id) && p.nama && /^https:\/\/s\.shopee\.co\.id\/[\w-]+(\?\S*)?$/.test(p.link))
+    .map((p) => ({ ...p, foto: simpanan.find((x) => x.id === p.id)?.foto || (/^https:\/\//.test(p.foto) ? p.foto : "") }));
+}
+
 async function mulai() {
   const r = await fetch("/produk/produk.json", { cache: "no-cache" });
   if (!r.ok) throw new Error(r.status);
-  const { produk } = await r.json();
+  let { produk } = await r.json();
   const tampil = () => {
     const kata = polos($("cari").value).split(" ").filter(Boolean);
     const hasil = produk.filter((p) => kata.every((k) => polos(`${p.id} ${p.nama}`).includes(k)));
     $("daftar").replaceChildren(...hasil.map(kartu));
     $("info").hidden = hasil.length > 0;
     $("info").textContent = produk.length ? "Tidak ketemu. Coba kata yang lebih pendek." : "Produk pertama segera tampil di sini.";
+    $("cari-kotak").hidden = produk.length < 2;
   };
-  $("cari-kotak").hidden = produk.length < 2;
   $("cari").oninput = tampil;
   tampil();
+  try {
+    const baru = await terbaru(produk);
+    if (baru.length && JSON.stringify(baru) !== JSON.stringify(produk)) {
+      produk = baru;
+      tampil();
+    }
+  } catch { /* n8n mati: daftar yang tersimpan tetap tampil */ }
 }
 mulai().catch(() => { $("info").textContent = "Daftar produk gagal dimuat. Coba buka ulang halaman ini."; });
