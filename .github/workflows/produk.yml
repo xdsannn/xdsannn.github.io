@@ -4,6 +4,9 @@ on:
   schedule:
     - cron: "23,53 * * * *"
   workflow_dispatch:
+  # jalan juga saat skripnya berubah, di branch mana pun
+  push:
+    paths: ["skrip/**", ".github/workflows/produk.yml"]
 
 permissions:
   contents: write
@@ -35,4 +38,5 @@ jobs:
           git commit -m "Perbarui daftar produk"
           git push
           # push dari workflow bisa tidak memicu GitHub Pages, jadi build diminta langsung
+          [ "$GITHUB_REF" = refs/heads/main ] || exit 0
           gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
