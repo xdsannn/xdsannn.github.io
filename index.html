@@ -1,24 +1,51 @@
-<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ketemu Tekno</title>
-<style>body{font-family:system-ui,sans-serif;max-width:720px;margin:40px auto;padding:0 20px;line-height:1.6}a{color:#e05a00}</style></head><body>
-<h1>Ketemu Tekno</h1><p>Temukan yang Berguna. Konten edukasi teknisi dan rekomendasi gadget &amp; alat.</p>
-<ul><li><a href="https://www.instagram.com/ketemu_tekno">Instagram @ketemu_tekno</a></li><li><a href="/terms.html">Terms of Service</a></li><li><a href="/privacy.html">Privacy Policy</a></li></ul>
-<div id="kode" style="display:none;border:3px solid #e05a00;border-radius:12px;padding:16px;margin:20px 0">
-<h2 style="margin-top:0">Kode login TikTok</h2>
-<p>Copy kode ini, terus tempel di GitHub Actions &rarr; <b>TikTok - simpan login (sekali)</b> &rarr; Run workflow. Kodenya cuma berlaku sebentar, langsung pakai.</p>
-<textarea id="isi" readonly style="width:100%;height:80px;font-size:14px"></textarea>
-<p><button onclick="navigator.clipboard.writeText(document.getElementById('isi').value);this.textContent='Tersalin ✓'">Copy kode</button></p>
-</div>
-<div style="border:1px solid #ccc;border-radius:12px;padding:16px;margin:20px 0">
-<h2 style="margin-top:0">Hubungkan TikTok (khusus pemilik akun)</h2>
-<p>Tempel <b>Client key</b> Sandbox (bukan Client secret), lalu klik tombol.</p>
-<input id="ck" placeholder="Client key" style="width:100%;padding:8px;font-size:14px">
-<p><button onclick="masuk()">Login TikTok</button></p>
-</div>
-<script>
-var q=new URLSearchParams(location.search);
-if(q.get('code')){document.getElementById('kode').style.display='block';document.getElementById('isi').value=q.get('code');}
-if(q.get('error')){alert('TikTok: '+q.get('error')+' '+(q.get('error_description')||''));}
-function masuk(){var ck=document.getElementById('ck').value.trim();if(!ck)return;
-location.href='https://www.tiktok.com/v2/auth/authorize/?client_key='+encodeURIComponent(ck)+'&response_type=code&scope=user.info.basic,video.upload&redirect_uri='+encodeURIComponent('https://xdsannn.github.io/')+'&state=kt'+Date.now();}
-</script>
-</body></html>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ketemu Tekno: produk dari video</title>
+<meta name="description" content="Semua alat dan gadget dari video Ketemu Tekno, lengkap dengan link Shopee.">
+<meta property="og:title" content="Ketemu Tekno: produk dari video">
+<meta property="og:description" content="Semua alat dan gadget dari video Ketemu Tekno, lengkap dengan link Shopee.">
+<meta property="og:image" content="https://xdsannn.github.io/aset/bagikan.jpg">
+<meta property="og:url" content="https://xdsannn.github.io/">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/aset/ikon.png">
+<link rel="apple-touch-icon" href="/aset/ikon.png">
+<link rel="stylesheet" href="/aset/gaya.css">
+</head>
+<body>
+<header>
+  <img class="logo" src="/aset/logo.webp" width="540" height="465" alt="Ketemu Tekno">
+  <h1>Produk dari video</h1>
+  <p>Cari nama barang atau nomornya, lalu buka di Shopee.</p>
+</header>
+
+<main>
+  <!-- Dipakai login TikTok: TikTok mengembalikan kode ke alamat ini -->
+  <section id="kode" class="kotak" hidden>
+    <h2>Kode login TikTok</h2>
+    <p>Copy kode ini, terus tempel di GitHub Actions &rarr; <b>TikTok - simpan login (sekali)</b> &rarr; Run workflow. Kodenya cuma berlaku sebentar, langsung pakai.</p>
+    <textarea id="isi" readonly aria-label="Kode login TikTok"></textarea>
+    <button id="copy" type="button">Copy kode</button>
+  </section>
+  <p id="galat" class="kotak" hidden></p>
+
+  <label id="cari-kotak" hidden>
+    <span class="sr">Cari produk</span>
+    <input id="cari" type="search" placeholder="Cari, misalnya KT002 atau multimeter" autocomplete="off">
+  </label>
+  <p id="info" role="status">Memuat produk...</p>
+  <ul id="daftar"></ul>
+  <p class="catatan">Link di halaman ini adalah link affiliate. Ketemu Tekno bisa dapat komisi kalau kamu belanja lewat link ini, tanpa biaya tambahan buat kamu. Harga dan stok terbaru ada di Shopee.</p>
+</main>
+
+<footer>
+  <a href="https://www.instagram.com/ketemu_tekno">Instagram</a>
+  <a href="/terms.html">Terms of Service</a>
+  <a href="/privacy.html">Privacy Policy</a>
+</footer>
+<noscript><p class="catatan">Aktifkan JavaScript untuk melihat daftar produk.</p></noscript>
+<script src="/aset/halaman.js"></script>
+</body>
+</html>
